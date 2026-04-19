@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بورتفوليو العنود خوج | AlAnoud Khouj Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: #050510;
+            color: #cbd5e1;
+            scroll-behavior: smooth;
+        }
+        .bg-glow-purple {
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(5, 5, 16, 0) 70%);
+        }
+        .bg-glow-fuchsia {
+            background: radial-gradient(circle, rgba(192, 38, 211, 0.15) 0%, rgba(5, 5, 16, 0) 70%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: translateY(-5px);
+        }
+        .lang-en { display: none; }
+        [lang="en"] .lang-ar { display: none; }
+        [lang="en"] .lang-en { display: block; }
+        [lang="en"] { direction: ltr; text-align: left; font-family: 'Inter', sans-serif; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050510; }
+        ::-webkit-scrollbar-thumb { background: #1e1b4b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #312e81; }
+    </style>
+</head>
+<body class="selection:bg-purple-500/30 overflow-x-hidden">
+
+    <!-- Background Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] bg-glow-purple blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] bg-glow-fuchsia blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-11 h-11 bg-gradient-to-tr from-purple-600 to-fuchsia-500 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-xl shadow-purple-500/20">A</div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-tight text-white leading-none lang-ar">العنود خوج</span>
+                    <span class="text-xl font-black tracking-tight text-white leading-none lang-en">AlAnoud Khouj</span>
+                    <span class="text-[10px] text-purple-400 font-bold uppercase tracking-widest mt-1 lang-ar">أخصائية تقنية • مستشارة ابتكار</span>
+                    <span class="text-[10px] text-purple-400 font-bold uppercase tracking-widest mt-1 lang-en">Tech Specialist • Innovation Consultant</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-8 space-x-reverse">
+                <a href="#home" class="text-xs font-bold hover:text-purple-400 transition-all lang-ar">الرئيسية</a>
+                <a href="#about" class="text-xs font-bold hover:text-purple-400 transition-all lang-ar">من أنا</a>
+                <a href="#experience" class="text-xs font-bold hover:text-purple-400 transition-all lang-ar">الخبرات</a>
+                <a href="#achievements" class="text-xs font-bold hover:text-purple-400 transition-all lang-ar">الهاكاثونات</a>
+                <a href="#projects" class="text-xs font-bold hover:text-purple-400 transition-all lang-ar">المشاريع</a>
+                
+                <a href="#home" class="text-xs font-bold hover:text-purple-400 transition-all lang-en">Home</a>
+                <a href="#about" class="text-xs font-bold hover:text-purple-400 transition-all lang-en">About</a>
+                <a href="#experience" class="text-xs font-bold hover:text-purple-400 transition-all lang-en">Experience</a>
+                <a href="#achievements" class="text-xs font-bold hover:text-purple-400 transition-all lang-en">Awards</a>
+                <a href="#projects" class="text-xs font-bold hover:text-purple-400 transition-all lang-en">Projects</a>
+                
+                <button onclick="toggleLang()" class="flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 px-3 py-1.5 rounded-lg text-[10px] font-black text-purple-300 hover:bg-purple-500/20 transition-all">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span class="lang-ar">English</span>
+                    <span class="lang-en">العربية</span>
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white px-6 py-2.5 rounded-full text-[10px] font-black transition-all hover:scale-105 shadow-lg shadow-purple-500/20">
+                    <span class="lang-ar">تواصل معي</span>
+                    <span class="lang-en">Contact</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-56 pb-24 px-6">
+        <div class="container mx-auto text-center">
+            <div class="inline-flex items-center space-x-2 space-x-reverse bg-purple-900/30 border border-purple-500/20 text-purple-300 px-5 py-2 rounded-full text-[11px] font-black mb-10">
+                <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i>
+                <span class="lang-ar">أخصائية علوم حاسب • مستشارة ابتكار تقني</span>
+                <span class="lang-en">Computer Scientist • Tech Innovation Consultant</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-black text-white leading-[1.1] mb-8">
+                <span class="lang-ar">نبتكر <span class="bg-gradient-to-l from-purple-400 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent italic">بذكاء</span>، <br>ونبني أدوات المستقبل</span>
+                <span class="lang-en">Innovating with <span class="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent italic">Intelligence</span>, <br>Building the Future</span>
+            </h1>
+            
+            <p class="text-xl text-slate-400 mb-14 leading-relaxed max-w-3xl mx-auto">
+                <span class="lang-ar">أخصائية علوم حاسب، شريك مؤسس لجمعية (DMA) للأبحاث، ومستشارة تقنية. أحول التحديات الكبرى في كبرى الشركات الوطنية إلى ابتكارات رائدة.</span>
+                <span class="lang-en">Computer Scientist, Co-founder of DMA Research Association, and Tech Consultant. Transforming complex challenges in leading national companies into pioneering innovations.</span>
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <button onclick="scrollToId('projects')" class="w-full sm:w-auto bg-white text-[#050510] px-10 py-5 rounded-2xl hover:bg-purple-50 transition-all font-black text-sm shadow-2xl">
+                    <span class="lang-ar">استعرض المشاريع الابتكارية</span>
+                    <span class="lang-en">View Innovation Projects</span>
+                </button>
+                <div class="flex items-center gap-4">
+                    <a href="https://www.linkedin.com/in/alanoud-khouj-3599b6216" target="_blank" class="w-16 h-16 bg-blue-600/10 border border-blue-600/20 rounded-2xl flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all text-blue-500 shadow-xl group">
+                        <i data-lucide="linkedin" class="w-7 h-7 group-hover:scale-110"></i>
+                    </a>
+                    <a href="mailto:alanoud.khouj@gmail.com" class="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center hover:bg-purple-600 transition-all text-slate-400 hover:text-white shadow-lg group">
+                        <i data-lucide="mail" class="w-7 h-7 group-hover:scale-110"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl font-black text-white mb-16 text-center">
+                <span class="lang-ar">الخبرات المهنية والاستشارية</span>
+                <span class="lang-en">Professional & Advisory Experience</span>
+            </h2>
+            <div class="space-y-8">
+                <!-- Exp 1: DXC Technology -->
+                <div class="glass-card p-10 rounded-[3rem] flex flex-col md:flex-row gap-8 items-start">
+                    <div class="p-5 bg-blue-600/10 rounded-3xl shrink-0">
+                        <i data-lucide="server" class="w-8 h-8 text-blue-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap justify-between items-center mb-4 gap-4">
+                            <h3 class="text-2xl font-black text-white">
+                                <span class="lang-ar">مستشارة أنظمة SAP - شركة DXC Technology</span>
+                                <span class="lang-en">SAP Systems Consultant - DXC Technology</span>
+                            </h3>
+                            <span class="text-xs font-bold text-slate-500 uppercase">2024 - Present</span>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed">
+                            <span class="lang-ar">تقديم الاستشارات التقنية المتخصصة في أنظمة SAP، والعمل على رقمنة العمليات التشغيلية وتطوير حلول ذكية تدعم الكفاءة المؤسسية.</span>
+                            <span class="lang-en">Providing specialized technical consulting in SAP systems, working on digitizing operational processes and developing smart solutions to support institutional efficiency.</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Exp 2: Rua Al Madinah -->
+                <div class="glass-card p-10 rounded-[3rem] flex flex-col md:flex-row gap-8 items-start border-purple-500/20 shadow-lg shadow-purple-500/5">
+                    <div class="p-5 bg-purple-600/10 rounded-3xl shrink-0">
+                        <i data-lucide="refresh-cw" class="w-8 h-8 text-purple-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap justify-between items-center mb-4 gap-4">
+                            <h3 class="text-2xl font-black text-white">
+                                <span class="lang-ar">مستشارة إدارة التغيير - رؤى المدينة (صندوق الاستثمارات العامة)</span>
+                                <span class="lang-en">Change Management Consultant - Rua Al Madinah (PIF Company)</span>
+                            </h3>
+                            <span class="text-xs font-bold text-slate-500 uppercase">2022 - 2023</span>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed">
+                            <span class="lang-ar">تطوير وقيادة استراتيجيات إدارة التغيير لضمان التبني السلس للمبادرات الكبرى، وتحقيق المواءمة التنظيمية في مشاريع وطنية عملاقة.</span>
+                            <span class="lang-en">Developing and leading change management strategies to ensure seamless adoption of major initiatives and achieving organizational alignment in giant national projects.</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Exp 3: Innovation Center -->
+                <div class="glass-card p-10 rounded-[3rem] flex flex-col md:flex-row gap-8 items-start">
+                    <div class="p-5 bg-fuchsia-600/10 rounded-3xl shrink-0">
+                        <i data-lucide="presentation" class="w-8 h-8 text-fuchsia-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap justify-between items-center mb-4 gap-4">
+                            <h3 class="text-2xl font-black text-white">
+                                <span class="lang-ar">مدربة تقنية - مركز الابتكار</span>
+                                <span class="lang-en">Technical Trainer - Innovation Center</span>
+                            </h3>
+                            <span class="text-xs font-bold text-slate-500 uppercase">2021 - 2024</span>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed">
+                            <span class="lang-ar">تمكين المتدربين من أدوات الثورة الصناعية الرابعة عبر ورش عمل تطبيقية في إنترنت الأشياء، والذكاء الاصطناعي، والبرمجيات المدمجة.</span>
+                            <span class="lang-en">Empowering trainees with Industry 4.0 tools through applied workshops in IoT, AI, and embedded software.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-24 px-6 bg-white/[0.02]">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <i data-lucide="award" class="w-12 h-12 text-yellow-500 mx-auto mb-6"></i>
+                <h2 class="text-4xl font-black text-white mb-4">
+                    <span class="lang-ar">سجل الهاكاثونات والجوائز</span>
+                    <span class="lang-en">Awards & Hackathons Record</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-fuchsia-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group p-8 rounded-[3rem] glass-card hover:border-yellow-500/30">
+                    <div class="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-3">Healthcare</div>
+                    <h4 class="text-xl font-black text-white mb-3">Jam for Medical Major</h4>
+                    <div class="text-xs font-bold text-yellow-500 flex items-center gap-2">
+                        <i data-lucide="medal" class="w-4 h-4"></i>
+                        <span class="lang-ar">الفائزة بالمركز الأول</span>
+                        <span class="lang-en">Winner - 1st Place</span>
+                    </div>
+                </div>
+                <div class="group p-8 rounded-[3rem] glass-card hover:border-blue-500/30">
+                    <div class="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-3">Tech Innovation</div>
+                    <h4 class="text-xl font-black text-white mb-3">Digital Innovation Hackathon</h4>
+                    <div class="text-xs font-bold text-blue-400 flex items-center gap-2">
+                        <i data-lucide="medal" class="w-4 h-4"></i>
+                        <span class="lang-ar">المركز الأول 🥇</span>
+                        <span class="lang-en">1st Place 🥇</span>
+                    </div>
+                </div>
+                <div class="group p-8 rounded-[3rem] glass-card hover:border-fuchsia-500/30">
+                    <div class="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-3">HR & Talent</div>
+                    <h4 class="text-xl font-black text-white mb-3">Insan HR Hackathon</h4>
+                    <div class="text-xs font-bold text-fuchsia-400 flex items-center gap-2">
+                        <i data-lucide="medal" class="w-4 h-4"></i>
+                        <span class="lang-ar">المركز الأول 🥇</span>
+                        <span class="lang-en">1st Place 🥇</span>
+                    </div>
+                </div>
+                <div class="group p-8 rounded-[3rem] glass-card hover:border-green-500/30">
+                    <div class="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-3">Health Systems</div>
+                    <h4 class="text-xl font-black text-white mb-3">KSAU-HS Innovation</h4>
+                    <div class="text-xs font-bold text-green-400 flex items-center gap-2">
+                        <i data-lucide="medal" class="w-4 h-4"></i>
+                        <span class="lang-ar">المركز الأول 🥇</span>
+                        <span class="lang-en">1st Place 🥇</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section id="projects" class="py-24 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-black text-white mb-16 flex items-center gap-4">
+                <span class="lang-ar">أبرز المشاريع التقنية والبحثية</span>
+                <span class="lang-en">Featured Tech & Research Projects</span>
+                <div class="h-px flex-1 bg-white/5"></div>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                <!-- Project 1 -->
+                <div class="glass-card p-12 rounded-[4rem] group relative overflow-hidden">
+                    <div class="absolute -right-20 -top-20 w-40 h-40 bg-purple-600/10 rounded-full blur-3xl transition-all group-hover:bg-purple-600/20"></div>
+                    <div class="flex justify-between items-start mb-10">
+                        <div class="p-5 bg-white/5 rounded-2xl"><i data-lucide="heart-pulse" class="w-8 h-8 text-purple-400"></i></div>
+                        <span class="text-[10px] font-bold text-slate-500 bg-white/5 px-3 py-1 rounded-full">AI • Health</span>
+                    </div>
+                    <h3 class="text-3xl font-black text-white mb-6 lang-ar">تنبؤ هجمات MS المناعية</h3>
+                    <h3 class="text-3xl font-black text-white mb-6 lang-en">MS Attack Prediction</h3>
+                    <p class="text-slate-400 mb-8 lang-ar">مشروع بحثي متقدم يستخدم التعلم العميق للتنبؤ بنوبات التصلب اللويحي قبل حدوثها لمساعدة المرضى.</p>
+                    <p class="text-slate-400 mb-8 lang-en">An advanced research project using Deep Learning to predict MS flare-ups before they occur to help patients.</p>
+                </div>
+                <!-- Project 2 -->
+                <div class="glass-card p-12 rounded-[4rem] group relative overflow-hidden">
+                    <div class="absolute -right-20 -top-20 w-40 h-40 bg-blue-600/10 rounded-full blur-3xl transition-all group-hover:bg-blue-600/20"></div>
+                    <div class="flex justify-between items-start mb-10">
+                        <div class="p-5 bg-white/5 rounded-2xl"><i data-lucide="fingerprint" class="w-8 h-8 text-blue-400"></i></div>
+                        <span class="text-[10px] font-bold text-slate-500 bg-white/5 px-3 py-1 rounded-full">IoT • Biometrics</span>
+                    </div>
+                    <h3 class="text-3xl font-black text-white mb-6 lang-ar">نظام الطوارئ البصمي</h3>
+                    <h3 class="text-3xl font-black text-white mb-6 lang-en">Biometric ER System</h3>
+                    <p class="text-slate-400 mb-8 lang-ar">جهاز إنترنت أشياء يتيح الوصول الفوري للسجل الطبي للمريض في غرف الطوارئ عبر تقنية البصمة.</p>
+                    <p class="text-slate-400 mb-8 lang-en">An IoT device providing instant access to emergency medical history via biometric fingerprinting technology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6">
+        <div class="container mx-auto max-w-4xl">
+            <div class="bg-gradient-to-br from-purple-600 via-indigo-900 to-[#050510] rounded-[5rem] p-16 text-center relative overflow-hidden shadow-2xl border border-white/10 group">
+                <div class="absolute inset-0 bg-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <h2 class="text-5xl font-black text-white mb-10 relative z-10">
+                    <span class="lang-ar">لنتعاون في مشروعك القادم</span>
+                    <span class="lang-en">Let's Collaborate on Your Project</span>
+                </h2>
+                <p class="text-purple-100 text-xl mb-14 max-w-md mx-auto leading-relaxed relative z-10 opacity-80">
+                    <span class="lang-ar">أنا متحمسة لمناقشة التعاون في مجالات إدارة التغيير، أنظمة SAP، أو مشاريع الابتكار المشتركة.</span>
+                    <span class="lang-en">Excited to discuss collaboration in change management, SAP systems, or joint innovation projects.</span>
+                </p>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 relative z-10">
+                    <a href="mailto:alanoud.khouj@gmail.com" class="w-full md:w-auto flex items-center justify-center space-x-3 space-x-reverse bg-white text-purple-950 px-12 py-5 rounded-3xl font-black text-sm hover:scale-105 transition-all shadow-2xl">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                        <span>alanoud.khouj@gmail.com</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/alanoud-khouj-3599b6216" target="_blank" class="w-full md:md:w-auto flex items-center justify-center space-x-3 space-x-reverse bg-blue-600 text-white px-12 py-5 rounded-3xl font-black text-sm hover:bg-blue-700 transition-all shadow-lg">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        <span class="lang-ar">تواصل عبر LinkedIn</span>
+                        <span class="lang-en">Connect on LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 text-center text-slate-600 text-[11px] font-bold uppercase tracking-[0.3em]">
+        <div class="flex justify-center gap-8 mb-10 opacity-30">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+            <i data-lucide="globe" class="w-5 h-5"></i>
+            <i data-lucide="code" class="w-5 h-5"></i>
+        </div>
+        <p>© 2024 AlAnoud Khouj • Tech Consultant & Innovation Strategist</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Language Toggle Logic
+        let currentLang = 'ar';
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            lucide.createIcons();
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) {
+                nav.classList.add('bg-[#050510]/85', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('bg-[#050510]/85', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // Helper to scroll
+        function scrollToId(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const headerOffset = 100;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+    </script>
+</body>
+</html>
